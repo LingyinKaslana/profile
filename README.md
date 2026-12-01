@@ -8,7 +8,7 @@
 - [单卡 1.3B 数学推理训练：CPT → SFT → DAPO](docs/projects/math-rl.md) — **2026** · 独立实现
   GSM8K 4.78% → 23.73%，rollout 有效组产出 1.88×
 - [RL 训练效率与稳定性：采样策略与异常梯度](docs/projects/rl-efficiency.md) — **2026** · 研究 + 工程
-  MATH500 mean@4 85.1% → 89.75%，裁剪前梯度 142.31 → 1 量级
+  24 小时轮次 585 → 695，MATH500 mean@4 88.30% → 89.75%，裁剪前梯度 142.31 → 0.91
 - [CUDA 并行计算：Blelloch Scan 与鸟群仿真](docs/projects/cuda-scan.md) — **2025** · 自研实现
   前缀和 O(n log n) → O(n)，16,384 只鸟 0.5 fps → 45+ fps
 
