@@ -1,7 +1,7 @@
 ## 实习
 
 - [英伟达半导体科技（上海）｜ PerfWorks / PerfSDK 性能监测团队](docs/projects/nvidia-perf.md) — **2026.03 – 2026.11** · Software Engineer Intern
-  驱动 GPU 硬件计数器采样、并将原始 counter 解码为指标，为 Nsight System 提供底层支持。
+  驱动 GPU 硬件计数器采样、并将原始 counter 解码为指标，为 Nsight Systems 提供底层支持；期间另参与大模型 RL 训练效率与稳定性调研。
 
 ## 项目
 
