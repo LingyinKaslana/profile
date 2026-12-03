@@ -39,7 +39,7 @@
 | TailSieve  | 长池与普通池并行，优先纳入长池有效组，再补足 64 组 | ~600        | 在长池设备利用率低于 50% 时，允许向长池设备补题。            |
 | RollVerify | 按生成段和 token 两级校验旧前缀                    | ~500        |                                                              |
 
-**AceReason-Nemotron-7B** 因为输出长度会长很多，实测大约一半左右。
+另测了 **AceReason-Nemotron-7B**，它输出长很多，24 小时轮次大约只有一半。
 
 APRIL 的 24 小时轮次最高；精度上则是 RollPacker、TailSieve 更好（很微小的优势）。综合轮次与精度，后续默认用 APRIL。
 
@@ -72,7 +72,7 @@ APRIL 的 24 小时轮次最高；精度上则是 RollPacker、TailSieve 更好�
 
 ![full8 主线四个面板：验证长度、首 token 占比、裁剪前梯度、机械重复率](../../assets/training_phases_trend_1080p.png)
 
-定位下来，问题出在模型生成的第一个 token 上，处理办法就是把它 mask 掉。这样平均长度能降低 50% 左右，而且对最终得分没有影响。
+定位下来，问题出在模型生成的第一个 token 上，处理办法就是把它 mask 掉。这样平均长度能降低 40% 左右，而且对最终得分没有影响。
 
 ### 5. 梯度异常与修正
 
@@ -85,7 +85,7 @@ APRIL 的 24 小时轮次最高；精度上则是 RollPacker、TailSieve 更好�
 | Baseline           | 原 APRIL              | ~150     |
 | Full TIS           | 全部 token 乘权重     | ~1       |
 | Negative TIS       | 仅负优势 token 乘权重 | ~1       |
-| Absolute-gap mask  | ｜s0｜>0.5 置零       | ~150     |
+| Absolute-gap mask  | ｜s0｜>0.5 置零       | ~250     |
 | Negative-down mask | A<0 且 s0<−0.5 置零   | ~10      |
 
-后来测试了一些基于 SC 的方法（在梯度中去掉关于采样器的 KL 项），梯度异常依旧存在，但是 reward 稳定了一些。
+后来测试了一些基于 Score Centering（SC）的方法——在梯度里减掉采样器带来的 score drift，对应去掉关于采样器的 KL 项——梯度异常依旧存在，但是 reward 稳定了一些。
